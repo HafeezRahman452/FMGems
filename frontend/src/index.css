@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  /* Saved Design System Typography */
+  --font-serif: "Cormorant", Georgia, serif;
+  --font-sans: "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Saved Design System Color Tokens */
+  --color-primary: #00271E;
+  --color-primary-container: #143D33;
+  --color-secondary: #765A2B;
+  --color-secondary-container: #FFD799;
+  --color-tertiary: #391711;
+  --color-tertiary-container: #522C25;
+  --color-accent: #9B7846;
+
+  --color-surface: #FAF9FD;
+  --color-surface-bright: #FAF9FD;
+  --color-surface-container: #EFEDF1;
+  --color-background: #FAF9FD;
+  --color-outline: #717975;
+  --color-hairline: #DEDCE2;
+
+  --color-error: #BA1A1A;
+  --color-error-container: #FFDAD6;
+  --color-inverse-primary: #A5CFC1;
+  --color-inverse-surface: #2F3033;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-inverse-surface);
+    background-color: var(--color-surface);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes bannerDollyApproach {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.2%, -0.6%, 0);
+  }
+}
+
+@keyframes bannerDollyGentleBreath {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes facetSparkleBlink {
+  0%, 100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+  }
+  18% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.05) rotate(22deg);
+  }
+  32% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.7) rotate(38deg);
+  }
+  44% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18) rotate(52deg);
+  }
+  65% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(78deg);
+  }
+}
+
+@keyframes studioLightSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-110%) skewX(-22deg);
+  }
+  25% {
+    opacity: 0.24;
+  }
+  55% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(160%) skewX(-22deg);
+  }
+}
+
+@keyframes heroReelProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@layer components {
+  .animate-banner-approach {
+    animation: bannerDollyApproach 6.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    will-change: transform;
+  }
+
+  .animate-banner-breath {
+    animation: bannerDollyGentleBreath 15s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-facet-sparkle {
+    animation-name: facetSparkleBlink;
+    animation-duration: 3.2s;
+    animation-timing-function: ease-in-out;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-studio-sweep {
+    animation: studioLightSweep 5.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-reel-progress {
+    animation: heroReelProgress 5.8s linear forwards;
+    transform-origin: left center;
+    will-change: transform;
+  }
+
+  .banner-motion-paused {
+    animation-play-state: paused !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

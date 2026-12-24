@@ -1,0 +1,403 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile, shipping defaults, and sizing preferences isolated per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "shippingAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "ringSize": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved loose gemstone or high jewelry piece inside a customer's private wishlist.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["gemstone", "jewelry"]
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "price": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "itemType", "itemId", "title", "subtitle", "price", "createdAt"]
+    },
+    "SavedRingDesign": {
+      "title": "SavedRingDesign",
+      "description": "Bespoke custom ring configuration saved from the Ring Builder into a customer's account.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "gemstoneId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gemstoneTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "gemstonePrice": {
+          "type": "number"
+        },
+        "settingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "settingTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "settingPrice": {
+          "type": "number"
+        },
+        "metal": {
+          "type": "string",
+          "enum": ["18k-yellow", "18k-white", "18k-rose", "platinum"]
+        },
+        "ringSize": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "engraving": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "totalPrice": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "gemstoneId",
+        "gemstoneTitle",
+        "gemstonePrice",
+        "settingId",
+        "settingTitle",
+        "settingPrice",
+        "metal",
+        "ringSize",
+        "engraving",
+        "totalPrice",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Verified customer jewelry or custom ring purchase order with fulfillment status.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["card", "wire", "cod"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "crafting", "certified", "shipped", "delivered", "cancelled"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of up to 20 purchased item summary objects"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "shippingFee": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingAddress",
+        "paymentMethod",
+        "status",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "totalAmount",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BespokeConsultation": {
+      "title": "BespokeConsultation",
+      "description": "Private bespoke jewelry design or loose gemstone sourcing appointment request.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "clientEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "clientPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "jewelryType": {
+          "type": "string",
+          "enum": [
+            "Engagement Ring",
+            "Cocktail Ring",
+            "Pendant Necklace",
+            "Earrings",
+            "Bracelet",
+            "Loose Stone Sourcing"
+          ]
+        },
+        "gemstonePreference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "budgetRange": {
+          "type": "string",
+          "enum": ["$2,500 - $5,000", "$5,000 - $15,000", "$15,000 - $35,000", "$35,000+"]
+        },
+        "preferredDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "status": {
+          "type": "string",
+          "enum": ["requested", "scheduled", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "clientName",
+        "clientEmail",
+        "clientPhone",
+        "jewelryType",
+        "gemstonePreference",
+        "budgetRange",
+        "preferredDate",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile and shipping preferences owned strictly by userId."
+    },
+    "/users/{userId}/wishlist/{itemId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer's saved loose gemstones and fine jewelry wishlist items."
+    },
+    "/users/{userId}/savedDesigns/{designId}": {
+      "schema": { "$ref": "#/entities/SavedRingDesign" },
+      "description": "Customer's saved bespoke ring configurations created in the Ring Builder."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer purchase orders scoped to userId with atelier admin fulfillment access."
+    },
+    "/consultations/{consultationId}": {
+      "schema": { "$ref": "#/entities/BespokeConsultation" },
+      "description": "Private bespoke jewelry consultation bookings scoped to userId with atelier admin management."
+    }
+  }
+}
